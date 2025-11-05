@@ -1,0 +1,132 @@
+version: '3.8'
+services:
+  proxyreverse:
+    image: nginx:latest
+    container_name: proxyreverse
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - VALIDATION=http
+      - EMAIL=santiagoruiz@scasolutions.com.co
+      - DHLEVEL=4096
+    ports:
+      - '80:80'
+    volumes:
+      - /home/proxyreverse/proxyconfig:/config
+      - /home/proxyreverse/wwwraiz:/usr/share/nginx/html
+      - /home/proxyreverse/conf.d:/etc/nginx/conf.d
+    networks:
+      - website
+    restart: always
+    depends_on:
+      - postgres-Central
+      - pgadmin-Central
+  postgres-Central:
+    image: postgres:latest
+    container_name: postgres-Central
+    environment:
+      POSTGRES_USER: santiagoruiz
+      POSTGRES_PASSWORD: santiaoruiz123
+      TZ: America/Bogota
+    expose:
+      - 5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - website
+    restart: always
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  pgadmin-Central:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin-Central
+    environment:
+      PGADMIN_DEFAULT_EMAIL: santiagoruiz@scasolutions.com.co
+      PGADMIN_DEFAULT_PASSWORD: '1006107630'
+      TZ: America/Bogota
+    expose:
+      - 5050
+    depends_on:
+      - postgres-Central
+    networks:
+      - website
+    restart: always
+  postgres-123456789:
+    image: postgres:16-alpine
+    container_name: postgres-123456789
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: '1234567'
+      POSTGRES_DB: BD_123456789
+      TZ: America/Bogota
+    expose:
+      - '5432'
+    volumes:
+      - postgres_data_123456789:/var/lib/postgresql/data
+    networks:
+      - website
+    restart: always
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  postgres-9014526:
+    image: postgres:16-alpine
+    container_name: postgres-9014526
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: AdminFuerte#2025
+      POSTGRES_DB: BD_9014526
+      TZ: America/Bogota
+    expose:
+      - '5432'
+    volumes:
+      - postgres_data_9014526:/var/lib/postgresql/data
+    networks:
+      - website
+    restart: always
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  postgres-231313131:
+    image: postgres:16-alpine
+    container_name: postgres-231313131
+    environment:
+      POSTGRES_USER: admi1n
+      POSTGRES_PASSWORD: '1234567'
+      POSTGRES_DB: BD_231313131
+      TZ: America/Bogota
+    expose:
+      - '5432'
+    volumes:
+      - postgres_data_231313131:/var/lib/postgresql/data
+    networks:
+      - website
+    restart: always
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U $${POSTGRES_USER}
+      interval: 10s
+      timeout: 5s
+      retries: 5
+volumes:
+  postgres_data: null
+  proxyreverse: null
+  postgres_data_123456789: null
+  postgres_data_9014526: null
+  postgres_data_231313131: null
+networks:
+  website: null
